@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: espressif/idf:release-v5.4
+      image: espressif/idf:latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -15,12 +15,20 @@ jobs:
       - name: Build Firmware
         run: |
           . /opt/esp/idf/export.sh
-          idf.py set-target esp32s3
-          idf.py -DBOARD_TYPE=bread-compact-wifi build
-          idf.py merge-bin -o build/merged-binary.bin
+          if [ -f "scripts/release.py" ]; then
+            python scripts/release.py bread-compact-wifi
+          else
+            idf.py set-target esp32s3
+            idf.py -DBOARD_TYPE=bread-compact-wifi build
+            idf.py merge-bin -o build/merged-binary.bin
+          fi
 
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
         with:
           name: xiaozhi-xiao-s3-firmware
-          path: build/merged-binary.bin
+          path: |
+            releases/*.zip
+            releases/*.bin
+            build/merged-binary.bin
+          if-no-files-found: warn
