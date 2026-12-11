@@ -14,8 +14,8 @@ jobs:
 
       - name: Build Firmware
         run: |
-          . /opt/esp/idf/export.sh
-          python scripts/release.py bread-compact-wifi --name bread-compact-wifi
+                . /opt/esp/idf/export.sh
+                python scripts/release.py bread-compact-wifi --name bread-compact-wifi || (echo "=== ERROR LOG ===" && tail -n 30 build/log/idf_py_stderr_output_* && exit 1)
 
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
