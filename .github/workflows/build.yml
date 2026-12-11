@@ -86,7 +86,7 @@ jobs:
       - name: Build current variant
         shell: bash
         env:
-          BOARD: ${{ matrix.board }}
+          BOARD: ${{ bread-compact-wifi }}
           VARIANT: ${{ matrix.name }}
           BUILD_OPTIONS_JSON: ${{ toJSON(matrix.ci_build_options) }}
         run: |
