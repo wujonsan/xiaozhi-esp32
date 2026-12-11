@@ -15,13 +15,7 @@ jobs:
       - name: Build Firmware
         run: |
           . /opt/esp/idf/export.sh
-          if [ -f "scripts/release.py" ]; then
-            python scripts/release.py bread-compact-wifi
-          else
-            idf.py set-target esp32s3
-            idf.py -DBOARD_TYPE=bread-compact-wifi build
-            idf.py merge-bin -o build/merged-binary.bin
-          fi
+          python scripts/release.py bread-compact-wifi --name bread-compact-wifi
 
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
